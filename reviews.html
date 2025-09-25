@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CraftCart Reviews — What customers say</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe6;--paper:#fbf7f1;--ink:#2a2826;--muted:#6b5e52;--gold:#c6a15b;--gold-deep:#a17a2f;--brown:#5a3f2e;--ring:0 0 0 3px rgba(198,161,91,.35);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#fff);line-height:1.45}
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+img{max-width:100%;display:block}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,241,.92);-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid #eadfcc}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+.brand{display:flex;gap:.6rem;align-items:center;text-decoration:none;color:var(--ink)}
+.brand-badge{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 180deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:#fff;font-weight:700}
+.brand-title{font-family:"Playfair Display",serif;font-size:clamp(1rem,2.5vw,1.15rem);line-height:1.1}
+.nav-links{display:flex;gap:.8rem;align-items:center}
+.nav-links a{padding:.5rem .8rem;border-radius:999px;text-decoration:none;color:var(--ink)}
+.nav-links a:hover{background:var(--paper)}
+.nav-links .current{background:var(--gold);color:#fff}
+.cta{background:var(--gold);color:#fff;border:none;border-radius:999px;padding:.55rem .9rem;font-weight:600;cursor:pointer}
+
+/* PAGE */
+.header{padding:clamp(1.4rem,3.6vw,2.4rem) 0}
+.header h1{font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3.4vw,2.4rem);margin:.2rem 0;color:var(--brown)}
+.header p{max-width:60ch;color:var(--muted)}
+
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.8rem;margin:1rem 0}
+.input,select{padding:.6rem .75rem;border-radius:12px;border:1px solid #eadfcc;background:#fff;font:inherit;color:var(--ink);outline:none}
+.input:focus,select:focus{box-shadow:var(--ring);border-color:var(--gold)}
+
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.sum-card{background:#fff;border:1px solid #eadfcc;border-radius:16px;padding:1rem;display:grid;gap:.4rem}
+.sum-title{font-weight:700;color:var(--brown)}
+.stars{letter-spacing:.5px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0 2rem}
+.card{background:#fff;border:1px solid #eadfcc;border-radius:16px;padding:1rem;display:grid;gap:.4rem}
+.card .title{font-weight:700}
+.card .meta{color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;background:#f0e8da;border:1px solid #eadfcc;color:var(--brown);border-radius:999px;padding:.25rem .55rem;font-size:.78rem}
+
+.footer{background:#1f1b17;color:#e8e0d6;margin-top:2rem}
+.footer a{color:#e8e0d6;text-decoration:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:1.2rem;padding:2rem 0}
+.subtle{color:#bfb4a7}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr 1fr 1fr}.summary{grid-template-columns:1fr}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="CraftCart Home">
+      <span class="brand-badge">CC</span><span class="brand-title">CraftCart</span>
+    </a>
+    <nav>
+      <div class="nav-links" role="menubar">
+        <a role="menuitem" href="index.html#shop">Shop</a>
+        <a role="menuitem" href="index.html#about">About</a>
+        <a role="menuitem" class="current" aria-current="page" href="#">Reviews</a>
+        <a role="menuitem" href="index.html#contact">Contact</a>
+        <a class="cta" href="index.html" aria-label="Back to site">Back</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="header">
+  <div class="container">
+    <h1>Product Reviews</h1>
+    <p>Real feedback from customers who purchased from CraftCart. Filter by product, rating, and recency.</p>
+
+    <div class="controls">
+      <input class="input" id="search" placeholder="Search reviews (text, author)"/>
+      <select id="productSelect"><option value="">All products</option></select>
+      <select id="minRating">
+        <option value="0">All ratings</option>
+        <option value="5">★★★★★ only</option>
+        <option value="4">★★★★☆ & up</option>
+        <option value="3">★★★☆☆ & up</option>
+      </select>
+      <select id="sort">
+        <option value="newest">Newest first</option>
+        <option value="highest">Highest rating</option>
+        <option value="lowest">Lowest rating</option>
+      </select>
+    </div>
+
+    <div class="summary" id="summary"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3 style="margin:0 0 .4rem;font-family:Playfair Display,serif;color:#e8e0d6">CraftCart</h3>
+      <p class="subtle">Authentic handicraft jewellery with premium digital convenience.</p>
+      <div class="subtle">© <span id="year"></span> CraftCart</div>
+    </div>
+    <div>
+      <b>Quick Links</b>
+      <div><a href="index.html#shop">Shop</a></div><div><a href="index.html#about">About</a></div><div><a href="#">Reviews</a></div>
+    </div>
+    <div>
+      <b>Contact</b>
+      <div class="subtle">hello@craftcart.example</div>
+      <div class="subtle">+91 98765 43210</div>
+    </div>
+    <div>
+      <b>Social</b>
+      <div class="subtle">Find us on Instagram, Pinterest, Facebook</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const products=[
+  {id:1,name:"Kashi Filigree Necklace"},
+  {id:2,name:"Meera Beaded Earrings"},
+  {id:3,name:"Aranya Brass Cuff"},
+  {id:4,name:"Zari Wood Inlay Ring"},
+  {id:5,name:"Heritage Choker"},
+  {id:6,name:"Textile Thread Bracelet"},
+  {id:7,name:"Temple Drop Earrings"},
+  {id:8,name:"Minimal Signet Ring"},
+  {id:9,name:"Beaded Layer Necklace"},
+  {id:10,name:"Carved Wood Bangle"},
+  {id:11,name:"Zari Pearl Earrings"},
+  {id:12,name:"Hammered Brass Ring"}
+];
+
+// Sample review data; extend or swap with real backend later
+const reviews=[
+  {id:101,productId:1,author:"Ananya",rating:5,date:"2025-08-02",text:"Finest silverwork I've owned. Clasp feels secure and premium."},
+  {id:102,productId:1,author:"Vikram",rating:4,date:"2025-07-19",text:"Beautiful filigree, slightly heavier than expected."},
+  {id:103,productId:2,author:"Riya",rating:5,date:"2025-07-05",text:"Colors pop and beads are uniform. Perfect for festive wear."},
+  {id:104,productId:3,author:"Rahul",rating:5,date:"2025-06-28",text:"Solid build, matte brass finish looks authentic."},
+  {id:105,productId:4,author:"Sara",rating:4,date:"2025-05-10",text:"Inlay detail is gorgeous. Fit was true to size."},
+  {id:106,productId:5,author:"Megha",rating:5,date:"2025-08-12",text:"Statement choker. Got compliments all day."},
+  {id:107,productId:6,author:"Kabir",rating:4,date:"2025-08-03",text:"Comfortable thread, no fraying after a month."},
+  {id:108,productId:7,author:"Isha",rating:5,date:"2025-06-15",text:"Temple motif is elegant; finish is refined."},
+  {id:109,productId:8,author:"Neeraj",rating:4,date:"2025-04-22",text:"Minimal yet classy. Great everyday ring."},
+  {id:110,productId:9,author:"Priya",rating:5,date:"2025-08-20",text:"Layered necklace sits perfectly. Bead quality is great."},
+  {id:111,productId:10,author:"Arjun",rating:3,date:"2025-06-02",text:"Nice carving, but I wish it was a bit lighter."},
+  {id:112,productId:11,author:"Tanya",rating:5,date:"2025-08-11",text:"Pearl shine is lovely; pairs well with sarees."},
+  {id:113,productId:12,author:"Faizan",rating:4,date:"2025-05-26",text:"Comfortable ring, hammered texture stands out."}
+];
+
+const year=document.getElementById('year'); year.textContent=new Date().getFullYear();
+
+const productSelect=document.getElementById('productSelect');
+const minRating=document.getElementById('minRating');
+const sortSel=document.getElementById('sort');
+const search=document.getElementById('search');
+const grid=document.getElementById('grid');
+const summary=document.getElementById('summary');
+
+// Populate product dropdown
+products.forEach(p=>{
+  const opt=document.createElement('option');
+  opt.value=p.id; opt.textContent=p.name; productSelect.appendChild(opt);
+});
+
+// URL param ?product=ID or name
+(function presetFromQuery(){
+  const params=new URLSearchParams(location.search);
+  const qProd=params.get('product');
+  if(!qProd) return;
+  const byId=products.find(p=>String(p.id)===qProd);
+  const byName=products.find(p=>p.name.toLowerCase()===decodeURIComponent(qProd).toLowerCase());
+  const match=byId||byName; if(match){ productSelect.value=match.id; }
+})();
+
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function fmtDate(d){return new Date(d).toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'numeric'})}
+
+function computeSummary(list){
+  // overall
+  const overall=list.length? (list.reduce((a,r)=>a+r.rating,0)/list.length) : 0;
+  const sc=document.createElement('div');
+  sc.className='sum-card';
+  sc.innerHTML=`<div class="sum-title">Overall</div><div class="stars">${stars(Math.round(overall))} <span class="meta">(${overall.toFixed(1)}/5)</span></div><div class="meta" style="color:var(--muted)">${list.length} review${list.length!==1?'s':''}</div>`;
+
+  // by product (top 3 by volume)
+  const counts={};
+  list.forEach(r=>{counts[r.productId]=(counts[r.productId]||[]); counts[r.productId].push(r)});
+  const top=Object.entries(counts).sort((a,b)=>b[1].length-a[1].length).slice(0,3);
+  const pc=document.createElement('div'); pc.className='sum-card';
+  pc.innerHTML='<div class="sum-title">Top Products</div>' + top.map(([pid,arr])=>{
+    const p=products.find(x=>x.id==pid);
+    const avg=arr.reduce((a,r)=>a+r.rating,0)/arr.length;
+    return `<div><span class="badge">${p?p.name:'Unknown'}</span> — ${stars(Math.round(avg))} <span class="meta" style="color:var(--muted)">(${avg.toFixed(1)}/5, ${arr.length})</span></div>`
+  }).join('');
+
+  summary.innerHTML=''; summary.appendChild(sc); summary.appendChild(pc);
+}
+
+function filterSort(){
+  const q=search.value.trim().toLowerCase();
+  const pid=Number(productSelect.value)||null;
+  const min=Number(minRating.value)||0;
+  let list=reviews.filter(r=>{
+    const matchesText=!q || r.text.toLowerCase().includes(q) || r.author.toLowerCase().includes(q);
+    const matchesProduct=!pid || r.productId===pid;
+    const matchesRating=r.rating>=min;
+    return matchesText && matchesProduct && matchesRating;
+  });
+  const s=sortSel.value;
+  list=list.sort((a,b)=>{
+    if(s==='newest') return new Date(b.date)-new Date(a.date);
+    if(s==='highest') return b.rating-a.rating || (new Date(b.date)-new Date(a.date));
+    if(s==='lowest') return a.rating-b.rating || (new Date(b.date)-new Date(a.date));
+    return 0;
+  });
+  return list;
+}
+
+function render(){
+  const list=filterSort();
+  grid.innerHTML='';
+  list.forEach(r=>{
+    const p=products.find(x=>x.id===r.productId);
+    const el=document.createElement('div');
+    el.className='card';
+    el.innerHTML=`
+      <div class="title">${p?p.name:'Unknown'}</div>
+      <div class="meta">${stars(r.rating)} · ${fmtDate(r.date)} · by ${r.author}</div>
+      <p style="margin:.4rem 0 0">${r.text}</p>
+    `;
+    grid.appendChild(el);
+  });
+  computeSummary(list);
+}
+
+search.addEventListener('input',render);
+productSelect.addEventListener('change',render);
+minRating.addEventListener('change',render);
+sortSel.addEventListener('change',render);
+
+render();
+</script>
+</body>
+</html>
